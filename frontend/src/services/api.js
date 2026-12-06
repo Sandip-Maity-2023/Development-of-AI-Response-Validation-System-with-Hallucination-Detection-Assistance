@@ -3,6 +3,15 @@ import axios from "axios";
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 const api = axios.create({ baseURL: API_BASE });
 
+// Automatically attach optional JWT token when signed in
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("rv_auth_token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 export const getHealth = async () => (await api.get("/health")).data;
 
 export const evaluateSingle = async (payload) => (await api.post("/evaluate", payload)).data;
@@ -48,3 +57,10 @@ export const getResearchModels = async () => (await api.get("/research/models"))
 export const runResearch = async (payload) => (await api.post("/research/run", payload)).data;
 
 export const validateResearchReport = async (payload) => (await api.post("/research/validate", payload)).data;
+
+// Optional JWT Auth endpoints
+export const registerUser = async (payload) => (await api.post("/auth/register", payload)).data;
+
+export const loginUser = async (payload) => (await api.post("/auth/login", payload)).data;
+
+export const getMe = async () => (await api.get("/auth/me")).data;

@@ -208,7 +208,7 @@ export default function Dashboard({ onNavigate, onSelectEvaluation }) {
                 <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} tickLine={false} />
                 <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{ background: "#ffffff", borderColor: "#e2e8f0", borderRadius: 8, fontSize: 12 }} 
+                  contentStyle={{ background: "var(--bg-card)", borderColor: "var(--border-color)", color: "var(--text-primary)", borderRadius: 8, fontSize: 12 }} 
                 />
                 <Area 
                   type="monotone" 
@@ -256,17 +256,17 @@ export default function Dashboard({ onNavigate, onSelectEvaluation }) {
                   ))}
                 </Pie>
                 <Tooltip 
-                  contentStyle={{ background: "#ffffff", borderColor: "#e2e8f0", borderRadius: 8, fontSize: 12 }} 
+                  contentStyle={{ background: "var(--bg-card)", borderColor: "var(--border-color)", color: "var(--text-primary)", borderRadius: 8, fontSize: 12 }} 
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
 
           {/* Donut Legend */}
-          <div style={{ display: "flex", justifyContent: "space-around", marginTop: "12px", borderTop: "1px solid #f1f5f9", paddingTop: "14px" }}>
+          <div style={{ display: "flex", justifyContent: "space-around", marginTop: "12px", borderTop: "1px solid var(--border-color)", paddingTop: "14px" }}>
             {verdictData.map((item) => (
               <div key={item.name} style={{ textAlign: "center" }}>
-                <div style={{ fontSize: "17px", fontWeight: "800", color: "#0f172a" }}>
+                <div style={{ fontSize: "17px", fontWeight: "800", color: "var(--text-primary)" }}>
                   {item.value}
                 </div>
                 <div style={{ fontSize: "11px", color: item.color, fontWeight: "600" }}>

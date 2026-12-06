@@ -110,13 +110,13 @@ export default function BatchEvaluator({ onSelectEvaluation, onNavigate }) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
           {/* Card 1: Upload Dataset */}
           <div className="card">
-            <h2 style={{ fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "#0f172a", marginBottom: "14px" }}>
+            <h2 style={{ fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--text-primary)", marginBottom: "14px" }}>
               1. SELECT OR UPLOAD EVALUATION DATASET (CSV)
             </h2>
 
             <label 
               style={{
-                border: "2px dashed #cbd5e1",
+                border: "2px dashed var(--border-strong)",
                 borderRadius: "12px",
                 padding: "40px 20px",
                 textAlign: "center",
@@ -125,8 +125,8 @@ export default function BatchEvaluator({ onSelectEvaluation, onNavigate }) {
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
-                background: file ? "#f0fdf4" : "#f8fafc",
-                borderColor: file ? "#86efac" : "#cbd5e1",
+                background: file ? "var(--success-light)" : "var(--bg-elevated)",
+                borderColor: file ? "var(--success-border)" : "var(--border-strong)",
                 transition: "all 0.15s ease",
                 minHeight: "180px"
               }}
@@ -141,21 +141,21 @@ export default function BatchEvaluator({ onSelectEvaluation, onNavigate }) {
                   }
                 }}
               />
-              <div style={{ width: 44, height: 44, borderRadius: 10, background: file ? "#dcfce7" : "#eff6ff", color: file ? "#16a34a" : "#2563eb", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
+              <div style={{ width: 44, height: 44, borderRadius: 10, background: file ? "var(--success-light)" : "var(--primary-light)", color: file ? "var(--success-text)" : "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                 <UploadCloud size={24} />
               </div>
 
               {file ? (
                 <>
-                  <strong style={{ fontSize: "14px", color: "#166534" }}>{file.name}</strong>
-                  <span style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+                  <strong style={{ fontSize: "14px", color: "var(--success-text)" }}>{file.name}</strong>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "4px" }}>
                     {(file.size / 1024).toFixed(1)} KB • Click to change file
                   </span>
                 </>
               ) : (
                 <>
-                  <strong style={{ fontSize: "14px", color: "#0f172a" }}>Click to browse or drop CSV file</strong>
-                  <span style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+                  <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>Click to browse or drop CSV file</strong>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "4px" }}>
                     Required columns: question, response, optional: reference_answer
                   </span>
                 </>
@@ -166,7 +166,7 @@ export default function BatchEvaluator({ onSelectEvaluation, onNavigate }) {
           {/* Card 2: Batch Settings */}
           <div className="card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>
-              <h2 style={{ fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "#0f172a", marginBottom: "14px" }}>
+              <h2 style={{ fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--text-primary)", marginBottom: "14px" }}>
                 2. BATCH AUDIT SETTINGS
               </h2>
 
@@ -195,15 +195,15 @@ export default function BatchEvaluator({ onSelectEvaluation, onNavigate }) {
                 </select>
               </div>
 
-              <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", padding: "10px 14px", borderRadius: "8px", fontSize: "12px", color: "#475569", marginBottom: "16px" }}>
+              <div style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-color)", padding: "10px 14px", borderRadius: "8px", fontSize: "12px", color: "var(--text-secondary)", marginBottom: "16px" }}>
                 <strong>Strictness:</strong> Standard Enterprise<br />
-                <span style={{ color: "#64748b" }}>Weights: 20% Rel / 30% Acc / 25% Halluc / 25% Comp</span>
+                <span style={{ color: "var(--text-muted)" }}>Weights: 20% Rel / 30% Acc / 25% Halluc / 25% Comp</span>
               </div>
             </div>
 
             <div>
               {error && (
-                <div style={{ background: "#fef2f2", border: "1px solid #fecaca", padding: "10px", borderRadius: "6px", color: "#991b1b", fontSize: "12px", marginBottom: "10px" }}>
+                <div className="error" style={{ marginBottom: "10px" }}>
                   {error}
                 </div>
               )}
@@ -254,21 +254,21 @@ export default function BatchEvaluator({ onSelectEvaluation, onNavigate }) {
 
           {/* Quick Metrics Bar */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px", marginBottom: "16px" }}>
-            <div style={{ background: "#f8fafc", padding: "12px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>TOTAL ROWS</div>
+            <div style={{ background: "var(--bg-elevated)", padding: "12px", borderRadius: "8px", border: "1px solid var(--border-color)" }}>
+              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>TOTAL ROWS</div>
               <strong style={{ fontSize: "18px" }}>{result.total}</strong>
             </div>
-            <div style={{ background: "#f0fdf4", padding: "12px", borderRadius: "8px", border: "1px solid #bbf7d0" }}>
-              <div style={{ fontSize: "11px", color: "#166534" }}>PASSED</div>
-              <strong style={{ fontSize: "18px", color: "#166534" }}>{result.pass_count}</strong>
+            <div style={{ background: "var(--success-light)", padding: "12px", borderRadius: "8px", border: "1px solid var(--success-border)" }}>
+              <div style={{ fontSize: "11px", color: "var(--success-text)" }}>PASSED</div>
+              <strong style={{ fontSize: "18px", color: "var(--success-text)" }}>{result.pass_count}</strong>
             </div>
-            <div style={{ background: "#fffbeb", padding: "12px", borderRadius: "8px", border: "1px solid #fde68a" }}>
-              <div style={{ fontSize: "11px", color: "#92400e" }}>NEEDS IMPROVEMENT</div>
-              <strong style={{ fontSize: "18px", color: "#92400e" }}>{result.needs_improvement_count}</strong>
+            <div style={{ background: "var(--warning-light)", padding: "12px", borderRadius: "8px", border: "1px solid var(--warning-border)" }}>
+              <div style={{ fontSize: "11px", color: "var(--warning-text)" }}>NEEDS IMPROVEMENT</div>
+              <strong style={{ fontSize: "18px", color: "var(--warning-text)" }}>{result.needs_improvement_count}</strong>
             </div>
-            <div style={{ background: "#fef2f2", padding: "12px", borderRadius: "8px", border: "1px solid #fecaca" }}>
-              <div style={{ fontSize: "11px", color: "#991b1b" }}>FAILED</div>
-              <strong style={{ fontSize: "18px", color: "#991b1b" }}>{result.fail_count}</strong>
+            <div style={{ background: "var(--danger-light)", padding: "12px", borderRadius: "8px", border: "1px solid var(--danger-border)" }}>
+              <div style={{ fontSize: "11px", color: "var(--danger-text)" }}>FAILED</div>
+              <strong style={{ fontSize: "18px", color: "var(--danger-text)" }}>{result.fail_count}</strong>
             </div>
           </div>
 

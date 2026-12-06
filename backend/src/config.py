@@ -14,7 +14,7 @@ if "tensorflow" not in sys.modules:
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 
-APP_NAME = "AI Response Quality Evaluator"
+APP_NAME = "Response validator"
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")

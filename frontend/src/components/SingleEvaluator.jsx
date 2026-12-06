@@ -208,7 +208,7 @@ export default function SingleEvaluator({ onEvaluationComplete }) {
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <div className="form-label-row">
                   <label className="form-label">Optional Reference Answer</label>
-                  <span style={{ fontSize: "11px", color: "#64748b", background: "#f1f5f9", padding: "2px 6px", borderRadius: "4px" }}>Optional</span>
+                  <span style={{ fontSize: "11px", color: "var(--text-muted)", background: "var(--bg-subtle)", padding: "2px 6px", borderRadius: "4px" }}>Optional</span>
                 </div>
                 <div className="form-hint" style={{ marginBottom: "8px" }}>
                   Provide an ideal gold-standard answer for accuracy and completeness benchmark comparison.
@@ -257,7 +257,7 @@ export default function SingleEvaluator({ onEvaluationComplete }) {
                 </select>
               </div>
 
-              <div style={{ borderTop: "1px dashed #e2e8f0", paddingTop: "12px", marginTop: "12px" }}>
+              <div style={{ borderTop: "1px dashed var(--border-strong)", paddingTop: "12px", marginTop: "12px" }}>
                 <label className="form-label" style={{ fontSize: "12px", marginBottom: "6px", display: "block" }}>
                   Or upload a specific document for this evaluation:
                 </label>
@@ -329,13 +329,13 @@ export default function SingleEvaluator({ onEvaluationComplete }) {
 
             {/* Error Message */}
             {error && (
-              <div style={{ background: "#fef2f2", border: "1px solid #fecaca", padding: "12px", borderRadius: "8px", color: "#991b1b", fontSize: "13px" }}>
+              <div className="error">
                 {error}
               </div>
             )}
 
             {/* Submit Button & Progress Stepper */}
-            <div className="card" style={{ background: "#f8fafc", border: "1px solid #cbd5e1" }}>
+            <div className="card" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-strong)" }}>
               <button 
                 type="submit" 
                 className="btn-primary-top" 

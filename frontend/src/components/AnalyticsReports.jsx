@@ -49,10 +49,10 @@ export default function AnalyticsReports() {
         <div style={{ height: "260px", width: "100%" }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={dimensionsData} margin={{ top: 20, right: 30, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
               <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} />
               <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={12} tickLine={false} />
-              <Tooltip contentStyle={{ background: "#ffffff", borderColor: "#e2e8f0", borderRadius: 8, fontSize: 12 }} />
+              <Tooltip contentStyle={{ background: "var(--bg-card)", borderColor: "var(--border-color)", color: "var(--text-primary)", borderRadius: 8, fontSize: 12 }} />
               <Bar dataKey="score" fill="#2563eb" radius={[6, 6, 0, 0]} barSize={40} />
             </BarChart>
           </ResponsiveContainer>
@@ -66,21 +66,21 @@ export default function AnalyticsReports() {
             Common Failure Modes
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#f8fafc", borderRadius: "8px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "var(--bg-subtle)", borderRadius: "8px" }}>
               <span>Factual Contradiction with Knowledge Base</span>
               <strong style={{ color: "#dc2626" }}>42%</strong>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#f8fafc", borderRadius: "8px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "var(--bg-subtle)", borderRadius: "8px" }}>
               <span>Unverified / Fabricated Entities</span>
               <strong style={{ color: "#d97706" }}>31%</strong>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#f8fafc", borderRadius: "8px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "var(--bg-subtle)", borderRadius: "8px" }}>
               <span>Incomplete Coverage of Multi-Part Queries</span>
               <strong style={{ color: "#2563eb" }}>18%</strong>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#f8fafc", borderRadius: "8px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "var(--bg-subtle)", borderRadius: "8px" }}>
               <span>Irrelevant / Deviating Tangents</span>
-              <strong style={{ color: "#64748b" }}>9%</strong>
+              <strong style={{ color: "var(--text-muted)" }}>9%</strong>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function AnalyticsReports() {
           <h2 style={{ fontSize: "15px", fontWeight: "700", marginBottom: "12px" }}>
             Verification Audit Standards
           </h2>
-          <p style={{ fontSize: "13px", color: "#475569", lineHeight: "1.6" }}>
+          <p style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.6" }}>
             The evaluation framework employs strict scientific uncertainty gating. Rather than assuming ungrounded assertions are true, responses that introduce unsubstantiated entity relationships are scored down and flagged for human evaluation.
           </p>
           <div style={{ marginTop: "14px", display: "flex", gap: "8px" }}>

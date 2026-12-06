@@ -71,6 +71,17 @@ class DatabaseManager:
                     details_json TEXT
                 )
                 """)
+
+                cursor.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    email TEXT UNIQUE NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    role TEXT DEFAULT 'Technical Evaluator',
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+                """)
                 conn.commit()
 
     def save_evaluation(self, eval_data: Dict[str, Any]) -> str:
@@ -481,3 +492,69 @@ class DatabaseManager:
                 print("[DatabaseManager] Seeded 4 high-fidelity demo evaluation records.")
         except Exception as e:
             print(f"[DatabaseManager] Seed demo error: {e}")
+
+    def create_user(self, name: str, email: str, password_hash: str, role: str = "Technical Evaluator") -> Dict[str, Any]:
+        """Insert a new user record into SQLite and return public user fields."""
+        user_id = f"USR-{uuid.uuid4().hex[:8].upper()}"
+        created_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        email_norm = email.strip().lower()
+        if self.backend_type == "sqlite":
+            path = self._get_sqlite_path()
+            with sqlite3.connect(path) as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                    (user_id, name.strip(), email_norm, password_hash, role.strip() or "Technical Evaluator", created_at)
+                )
+                conn.commit()
+        return {
+            "id": user_id,
+            "name": name.strip(),
+            "email": email_norm,
+            "role": role.strip() or "Technical Evaluator",
+            "created_at": created_at
+        }
+
+    def get_user_by_email(self, email: str) -> Optional[Dict[str, Any]]:
+        """Fetch user record including password_hash by normalized email."""
+        email_norm = email.strip().lower()
+        if self.backend_type == "sqlite":
+            path = self._get_sqlite_path()
+            with sqlite3.connect(path) as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "SELECT id, name, email, password_hash, role, created_at FROM users WHERE email = ?",
+                    (email_norm,)
+                )
+                row = cursor.fetchone()
+                if row:
+                    return {
+                        "id": row[0],
+                        "name": row[1],
+                        "email": row[2],
+                        "password_hash": row[3],
+                        "role": row[4],
+                        "created_at": row[5]
+                    }
+        return None
+
+    def get_user_by_id(self, user_id: str) -> Optional[Dict[str, Any]]:
+        """Fetch public user profile by user_id."""
+        if self.backend_type == "sqlite":
+            path = self._get_sqlite_path()
+            with sqlite3.connect(path) as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "SELECT id, name, email, role, created_at FROM users WHERE id = ?",
+                    (user_id,)
+                )
+                row = cursor.fetchone()
+                if row:
+                    return {
+                        "id": row[0],
+                        "name": row[1],
+                        "email": row[2],
+                        "role": row[3],
+                        "created_at": row[4]
+                    }
+        return None

@@ -9,7 +9,7 @@ function Agent({ title, data, risk = false }) {
 
   return (
     <div className="agent-card">
-      <button className="agent-head" onClick={() => setOpen(!open)}>
+      <button type="button" className="agent-head" onClick={() => setOpen(!open)}>
         <span>{title}</span>
         <strong>
           {score !== undefined && score !== null ? `${score}/100` : "—"}
@@ -22,21 +22,39 @@ function Agent({ title, data, risk = false }) {
 
           {/* Local fine-tuned model prediction badge */}
           {risk && ml && ml.label && (
-            <div style={{ marginTop: "10px", padding: "10px 12px", background: "#f0f4ff", borderRadius: "8px", border: "1px solid #d4e0fc", fontSize: "12px", display: "flex", gap: "8px", alignItems: "center" }}>
-              <Cpu size={16} color="#3b5bdb" />
+            <div
+              style={{
+                marginTop: "10px",
+                padding: "10px 12px",
+                background: "var(--primary-light)",
+                borderRadius: "8px",
+                border: "1px solid var(--primary-border)",
+                fontSize: "12px",
+                display: "flex",
+                gap: "8px",
+                alignItems: "center",
+                color: "var(--text-primary)"
+              }}
+            >
+              <Cpu size={16} color="var(--primary)" />
               <div>
                 <strong>Fine-Tuned Model: </strong>
-                <span style={{ color: ml.predicted_class === 0 ? "#2b8a3e" : "#c92a2a", fontWeight: "700" }}>
+                <span
+                  style={{
+                    color: ml.predicted_class === 0 ? "var(--success-text)" : "var(--danger-text)",
+                    fontWeight: "700"
+                  }}
+                >
                   {ml.label}
-                </span>
-                {" "}(Confidence: {Math.round((ml.confidence || 0) * 100)}%)
+                </span>{" "}
+                (Confidence: {Math.round((ml.confidence || 0) * 100)}%)
               </div>
             </div>
           )}
 
           {data?.flagged_claims?.map((c, i) => (
             <div className="flag" key={i}>
-              <AlertTriangle size={16} />
+              <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
                 <b>{c.claim}</b>
                 <p>{c.explanation}</p>
@@ -46,13 +64,23 @@ function Agent({ title, data, risk = false }) {
           ))}
 
           {data?.supported_points?.map((p, i) => (
-            <p key={i} style={{ color: "#2b8a3e", display: "flex", gap: "6px", alignItems: "center" }}>
+            <p
+              key={i}
+              style={{
+                color: "var(--success-text)",
+                display: "flex",
+                gap: "6px",
+                alignItems: "center",
+                marginTop: "6px",
+                fontSize: "13px"
+              }}
+            >
               <CheckCircle2 size={14} /> {p}
             </p>
           ))}
 
           {data?.missing_points?.map((p, i) => (
-            <p key={i} style={{ color: "#c92a2a" }}>
+            <p key={i} style={{ color: "var(--danger-text)", marginTop: "6px", fontSize: "13px" }}>
               • Missing: {p}
             </p>
           ))}
@@ -78,7 +106,7 @@ export default function ResultCard({ result }) {
             <small>/100</small>
           </div>
         </div>
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
           <span className={`verdict ${String(result.verdict).toLowerCase().replaceAll(" ", "-")}`}>
             {result.verdict}
           </span>
@@ -88,30 +116,40 @@ export default function ResultCard({ result }) {
                 href={reportUrl(evalId, "pdf")}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-export"
+                className="btn-secondary-top"
                 title="Download PDF Evaluation Report"
-                style={{ display: "flex", alignItems: "center", gap: "5px", padding: "7px 12px", background: "#e8effd", color: "#3653d9", borderRadius: "8px", textDecoration: "none", fontSize: "12px", fontWeight: "600" }}
+                style={{ padding: "6px 12px", fontSize: "12px" }}
               >
-                <FileText size={15} /> PDF
+                <FileText size={14} /> PDF
               </a>
               <a
                 href={reportUrl(evalId, "json")}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-export"
+                className="btn-secondary-top"
                 title="Download JSON Report"
-                style={{ display: "flex", alignItems: "center", gap: "5px", padding: "7px 12px", background: "#f1f3f7", color: "#475569", borderRadius: "8px", textDecoration: "none", fontSize: "12px", fontWeight: "600" }}
+                style={{ padding: "6px 12px", fontSize: "12px" }}
               >
-                <Download size={15} /> JSON
+                <Download size={14} /> JSON
               </a>
             </div>
           )}
         </div>
       </div>
 
-      <div style={{ padding: "12px 14px", background: "#f8fafc", borderRadius: "8px", border: "1px solid #edf2f7" }}>
+      <div
+        style={{
+          padding: "12px 14px",
+          background: "var(--bg-elevated)",
+          borderRadius: "8px",
+          border: "1px solid var(--border-color)",
+          color: "var(--text-primary)"
+        }}
+      >
         <strong>Verdict Summary: </strong>
-        <span style={{ color: "#475569" }}>{verdict.reasoning || "Evaluation completed."}</span>
+        <span style={{ color: "var(--text-secondary)" }}>
+          {verdict.reasoning || "Evaluation completed."}
+        </span>
       </div>
 
       <div className="agent-grid">
@@ -122,11 +160,23 @@ export default function ResultCard({ result }) {
       </div>
 
       {result.evidence && result.evidence.length > 0 && (
-        <div style={{ marginTop: "10px" }}>
-          <h3>Retrieved Reference Context ({result.evidence.length} chunks)</h3>
-          <div style={{ maxHeight: "120px", overflowY: "auto", fontSize: "12px", background: "#f8fafc", padding: "10px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
+        <div style={{ marginTop: "6px" }}>
+          <h3 style={{ fontSize: "14px", marginBottom: "8px", color: "var(--text-primary)" }}>
+            Retrieved Reference Context ({result.evidence.length} chunks)
+          </h3>
+          <div
+            style={{
+              maxHeight: "140px",
+              overflowY: "auto",
+              fontSize: "12px",
+              background: "var(--bg-elevated)",
+              padding: "12px",
+              borderRadius: "8px",
+              border: "1px solid var(--border-color)"
+            }}
+          >
             {result.evidence.map((chunk, idx) => (
-              <p key={idx} style={{ margin: "4px 0", color: "#475569" }}>
+              <p key={idx} style={{ margin: "4px 0", color: "var(--text-secondary)" }}>
                 <b>[{idx + 1}]</b> {chunk}
               </p>
             ))}
@@ -135,11 +185,23 @@ export default function ResultCard({ result }) {
       )}
 
       {verdict.recommendations?.length > 0 && (
-        <div style={{ marginTop: "10px" }}>
-          <h3>Actionable Recommendations</h3>
+        <div style={{ marginTop: "6px" }}>
+          <h3 style={{ fontSize: "14px", marginBottom: "8px", color: "var(--text-primary)" }}>
+            Actionable Recommendations
+          </h3>
           {verdict.recommendations.map((x, i) => (
-            <p key={i} style={{ display: "flex", gap: "6px", alignItems: "center", margin: "4px 0" }}>
-              <CheckCircle2 size={14} color="#3b5bdb" /> {x}
+            <p
+              key={i}
+              style={{
+                display: "flex",
+                gap: "6px",
+                alignItems: "center",
+                margin: "4px 0",
+                color: "var(--text-secondary)",
+                fontSize: "13px"
+              }}
+            >
+              <CheckCircle2 size={14} color="var(--primary)" /> {x}
             </p>
           ))}
         </div>

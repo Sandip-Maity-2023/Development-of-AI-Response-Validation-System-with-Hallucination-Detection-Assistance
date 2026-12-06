@@ -4,7 +4,7 @@ import csv
 import uuid
 from pathlib import Path
 from typing import Optional
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Query, Response
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Query, Response, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse
@@ -18,6 +18,7 @@ from src.storage.db_manager import DatabaseManager
 from src.utils.exporter import save_pdf_report, save_json_report
 from src.research.pipeline import run_research_pipeline
 from src.research.agents import SUPPORTED_MODELS, DEFAULT_MODEL
+from src.auth import hash_password, verify_password, create_access_token, decode_access_token
 
 app = FastAPI(title=APP_NAME, version="2.0.0")
 
@@ -53,7 +54,7 @@ class RetrievalPlaygroundQuery(BaseModel):
 @app.get("/")
 def home():
     return {
-        "name": "AI Eval Sentinel API",
+        "name": "Response validator API",
         "database": db.backend_type,
         "docs_url": "/docs",
         "version": "2.0.0"
@@ -350,3 +351,67 @@ async def validate_research_report(data: ResearchValidateInput):
         return eval_result
     except Exception as exc:
         raise HTTPException(500, f"Validation error: {exc}")
+
+
+# ==========================================
+# Optional JWT Authentication Endpoints
+# ==========================================
+class RegisterInput(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    email: str = Field(min_length=3, max_length=120)
+    password: str = Field(min_length=4, max_length=128)
+    role: str = "Technical Evaluator"
+
+
+class LoginInput(BaseModel):
+    email: str = Field(min_length=3, max_length=120)
+    password: str = Field(min_length=1, max_length=128)
+
+
+@app.post("/api/auth/register")
+def register_user(data: RegisterInput):
+    existing = db.get_user_by_email(data.email)
+    if existing:
+        raise HTTPException(409, "An account with this email already exists.")
+    pw_hash = hash_password(data.password)
+    user = db.create_user(name=data.name, email=data.email, password_hash=pw_hash, role=data.role)
+    token = create_access_token({"sub": user["id"], "email": user["email"], "name": user["name"], "role": user["role"]})
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "user": user
+    }
+
+
+@app.post("/api/auth/login")
+def login_user(data: LoginInput):
+    user_record = db.get_user_by_email(data.email)
+    if not user_record or not verify_password(data.password, user_record["password_hash"]):
+        raise HTTPException(401, "Invalid email or password.")
+    public_user = {
+        "id": user_record["id"],
+        "name": user_record["name"],
+        "email": user_record["email"],
+        "role": user_record["role"],
+        "created_at": user_record["created_at"]
+    }
+    token = create_access_token({"sub": public_user["id"], "email": public_user["email"], "name": public_user["name"], "role": public_user["role"]})
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "user": public_user
+    }
+
+
+@app.get("/api/auth/me")
+def get_current_user(authorization: Optional[str] = Header(default=None)):
+    if not authorization or not authorization.lower().startswith("bearer "):
+        return {"authenticated": False, "user": None}
+    token = authorization.split(" ", 1)[1].strip()
+    claims = decode_access_token(token)
+    if not claims or not claims.get("sub"):
+        raise HTTPException(401, "Invalid or expired JWT token.")
+    user = db.get_user_by_id(claims["sub"])
+    if not user:
+        raise HTTPException(401, "User account no longer exists.")
+    return {"authenticated": True, "user": user}

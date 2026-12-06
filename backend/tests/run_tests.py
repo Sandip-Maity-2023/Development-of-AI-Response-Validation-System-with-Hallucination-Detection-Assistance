@@ -104,6 +104,39 @@ Where is the Eiffel Tower?,The Eiffel Tower is located in Paris.,Paris France
     print(f"Batch eval total: {batch_res['total']}, avg: {batch_res['average_score']}, pass: {batch_res['pass_count']}", flush=True)
     sample_csv.unlink(missing_ok=True)
 
+    print("=== 7. Testing Optional JWT Authentication ===", flush=True)
+    import uuid
+    from fastapi.testclient import TestClient
+    from src.main import app
+    from src.auth import hash_password, verify_password, create_access_token, decode_access_token
+
+    pw_hash = hash_password("secret123")
+    assert verify_password("secret123", pw_hash)
+    assert not verify_password("wrong", pw_hash)
+    tok = create_access_token({"sub": "u1", "email": "a@b.com"})
+    claims = decode_access_token(tok)
+    assert claims is not None and claims["sub"] == "u1"
+
+    client = TestClient(app)
+    guest_me = client.get("/api/auth/me")
+    assert guest_me.status_code == 200 and guest_me.json()["authenticated"] is False
+
+    test_email = f"jwt_test_{uuid.uuid4().hex[:6]}@example.com"
+    reg = client.post("/api/auth/register", json={
+        "name": "Test Evaluator",
+        "email": test_email,
+        "password": "pass1234",
+        "role": "AI Safety Auditor"
+    })
+    assert reg.status_code == 200
+    reg_data = reg.json()
+    assert reg_data["token_type"] == "bearer"
+    auth_headers = {"Authorization": f"Bearer {reg_data['access_token']}"}
+    me_res = client.get("/api/auth/me", headers=auth_headers)
+    assert me_res.status_code == 200 and me_res.json()["authenticated"] is True
+    assert me_res.json()["user"]["email"] == test_email
+    print(f"JWT Auth verified for {test_email} (guest & authenticated routes passing)", flush=True)
+
     print("\n=======================================================")
     print(">>> ALL VERIFICATION TESTS PASSED SUCCESSFULLY! <<<")
     print("=======================================================", flush=True)

@@ -59,8 +59,7 @@ export default function EvaluationHistory({ onSelectEvaluation, onNavigate }) {
           href={exportHistoryCsvUrl()} 
           target="_blank" 
           rel="noreferrer" 
-          className="topbar-bell-btn"
-          style={{ width: "auto", padding: "0 14px", gap: "8px", textDecoration: "none", color: "#1e293b", fontWeight: "600" }}
+          className="btn-secondary-top"
         >
           <FileSpreadsheet size={15} color="#059669" />
           <span>Export CSV</span>
@@ -200,11 +199,11 @@ export default function EvaluationHistory({ onSelectEvaluation, onNavigate }) {
                         </strong>
                       </td>
                       <td style={{ maxWidth: "320px" }}>
-                        <div style={{ fontWeight: "500", color: "#0f172a", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        <div style={{ fontWeight: "500", color: "var(--text-primary)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                           {ev.question}
                         </div>
                         {ev.response && (
-                          <div style={{ fontSize: "11.5px", color: "#64748b", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginTop: "2px" }}>
+                          <div style={{ fontSize: "11.5px", color: "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginTop: "2px" }}>
                             {ev.response}
                           </div>
                         )}

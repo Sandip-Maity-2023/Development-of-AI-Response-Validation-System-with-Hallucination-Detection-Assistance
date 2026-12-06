@@ -86,20 +86,20 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
       <div className="page-title-banner">
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-            <span style={{ fontSize: "16px", fontWeight: "700", color: "#0f172a" }}>Evaluation Results</span>
-            <span style={{ color: "#94a3b8" }}>/</span>
-            <span style={{ fontSize: "13px", color: "#64748b" }}>Claim-Level Findings & Explainability</span>
+            <span style={{ fontSize: "16px", fontWeight: "700", color: "var(--text-primary)" }}>Evaluation Results</span>
+            <span style={{ color: "var(--text-muted)" }}>/</span>
+            <span style={{ fontSize: "13px", color: "var(--text-muted)" }}>Claim-Level Findings & Explainability</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", fontSize: "12.5px" }}>
-            <strong style={{ color: "#1e293b", fontSize: "14px" }}>{evalId}</strong>
+            <strong style={{ color: "var(--text-primary)", fontSize: "14px" }}>{evalId}</strong>
             <span className={isPass ? "verdict-banner-pass" : isFail ? "verdict-banner-fail" : "verdict-banner-warn"}>
               {isPass ? "✓ Pass" : isFail ? "✕ Fail" : "⚠ Needs Improvement"}
             </span>
             <span className="kpi-sample-badge" style={{ position: "static" }}>Sample Data</span>
-            <span style={{ color: "#64748b" }}>• Evaluated on {dateStr}</span>
-            <span style={{ color: "#64748b" }}>• Model: {modelName}</span>
-            <span style={{ color: "#64748b" }}>• Latency: {latency}ms</span>
+            <span style={{ color: "var(--text-muted)" }}>• Evaluated on {dateStr}</span>
+            <span style={{ color: "var(--text-muted)" }}>• Model: {modelName}</span>
+            <span style={{ color: "var(--text-muted)" }}>• Latency: {latency}ms</span>
           </div>
         </div>
 
@@ -145,7 +145,7 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
           {/* Left: Synthesis & Notes */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
-              <span style={{ fontSize: "12px", fontWeight: "800", textTransform: "uppercase", letterSpacing: "0.08em", color: "#0f172a" }}>
+              <span style={{ fontSize: "12px", fontWeight: "800", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-primary)" }}>
                 COMPOSITE EVALUATION VERDICT
               </span>
               <span className={isPass ? "verdict-banner-pass" : isFail ? "verdict-banner-fail" : "verdict-banner-warn"}>
@@ -153,26 +153,26 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
               </span>
             </div>
 
-            <p style={{ fontSize: "15px", lineHeight: "1.6", color: "#1e293b", fontWeight: "500", marginBottom: "14px" }}>
+            <p style={{ fontSize: "15px", lineHeight: "1.6", color: "var(--text-primary)", fontWeight: "500", marginBottom: "14px" }}>
               {data.reasoning_summary || data.agents?.verdict?.summary || "The response is highly accurate, well-grounded in enterprise technical literature, and completely addresses all facets of RAG architecture and business benefits. All factual claims are supported by reference evidence."}
             </p>
 
-            <div style={{ fontSize: "12.5px", color: "#475569", display: "flex", gap: "16px", marginBottom: "14px", flexWrap: "wrap" }}>
+            <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", display: "flex", gap: "16px", marginBottom: "14px", flexWrap: "wrap" }}>
               <span><strong>Average Evaluation Score:</strong> {overallScore}%</span>
               <span>•</span>
               <span><strong>Corpus:</strong> {corpusName}</span>
             </div>
 
             {/* Scientific Uncertainty Note */}
-            <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", padding: "10px 14px", borderRadius: "8px", fontSize: "12px", color: "#64748b" }}>
+            <div style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-color)", padding: "10px 14px", borderRadius: "8px", fontSize: "12px", color: "var(--text-muted)" }}>
               <strong>Scientific Uncertainty Note:</strong> {data.uncertainty_note || "The evaluation confidence reflects semantic concordance with indexed reference passages. Missing reference evidence indicates lack of verification, not mathematical proof of falsity."}
             </div>
           </div>
 
           {/* Right: Big Score Box */}
           <div style={{ 
-            background: "#f8fafc", 
-            border: "1px solid #e2e8f0", 
+            background: "var(--bg-elevated)", 
+            border: "1px solid var(--border-color)", 
             borderRadius: "12px", 
             padding: "24px 16px", 
             textAlign: "center", 
@@ -199,32 +199,32 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
       </div>
 
       {/* 4 Specialist Judge Breakdown Cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px" }}>
+      <div className="kpi-grid-4">
         {/* Judge 1: Relevance */}
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <strong style={{ fontSize: "14px", color: "#0f172a" }}>Relevance</strong>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Weight: 20%</div>
+              <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>Relevance</strong>
+              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Weight: 20%</div>
             </div>
             <span className="badge-pill-ready" style={{ fontSize: "11px" }}>Optimal</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-primary)" }}>
               {(relScore / 20).toFixed(1)}
             </span>
-            <span style={{ fontSize: "12px", color: "#94a3b8" }}>/ 5.0</span>
-            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: "#16a34a" }}>
+            <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>/ 5.0</span>
+            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: "var(--success-text)" }}>
               {relScore}%
             </span>
           </div>
 
-          <div style={{ height: "6px", background: "#e2e8f0", borderRadius: "4px", overflow: "hidden" }}>
+          <div style={{ height: "6px", background: "var(--bg-subtle)", borderRadius: "4px", overflow: "hidden" }}>
             <div style={{ width: `${relScore}%`, height: "100%", background: "#10b981", borderRadius: "4px" }} />
           </div>
 
-          <p style={{ fontSize: "12px", color: "#475569", lineHeight: "1.5", marginTop: "4px" }}>
+          <p style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: "1.5", marginTop: "4px" }}>
             {agents.relevance?.reasoning || "Directly addresses both architecture mechanics and enterprise business benefits without extraneous deviations."}
           </p>
         </div>
@@ -233,27 +233,27 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <strong style={{ fontSize: "14px", color: "#0f172a" }}>Accuracy</strong>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Weight: 30%</div>
+              <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>Accuracy</strong>
+              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Weight: 30%</div>
             </div>
             <span className="badge-pill-ready" style={{ fontSize: "11px" }}>Optimal</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-primary)" }}>
               {(accScore / 20).toFixed(1)}
             </span>
-            <span style={{ fontSize: "12px", color: "#94a3b8" }}>/ 5.0</span>
-            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: "#16a34a" }}>
+            <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>/ 5.0</span>
+            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: "var(--success-text)" }}>
               {accScore}%
             </span>
           </div>
 
-          <div style={{ height: "6px", background: "#e2e8f0", borderRadius: "4px", overflow: "hidden" }}>
+          <div style={{ height: "6px", background: "var(--bg-subtle)", borderRadius: "4px", overflow: "hidden" }}>
             <div style={{ width: `${accScore}%`, height: "100%", background: "#10b981", borderRadius: "4px" }} />
           </div>
 
-          <p style={{ fontSize: "12px", color: "#475569", lineHeight: "1.5", marginTop: "4px" }}>
+          <p style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: "1.5", marginTop: "4px" }}>
             {agents.accuracy?.reasoning || "All technical claims regarding vector search, retrieval mechanics, and chunking strategies align with the grounded corpus."}
           </p>
         </div>
@@ -262,8 +262,8 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <strong style={{ fontSize: "14px", color: "#0f172a" }}>Hallucination Assessment</strong>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Weight: 25%</div>
+              <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>Hallucination Assessment</strong>
+              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Weight: 25%</div>
             </div>
             <span className={halRisk < 30 ? "badge-pill-ready" : "verdict-banner-fail"} style={{ fontSize: "11px" }}>
               {halRisk < 30 ? "Optimal" : "Risk Detected"}
@@ -271,20 +271,20 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
           </div>
 
           <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-primary)" }}>
               {(halSafety / 20).toFixed(1)}
             </span>
-            <span style={{ fontSize: "12px", color: "#94a3b8" }}>/ 5.0</span>
-            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: halRisk < 30 ? "#16a34a" : "#dc2626" }}>
+            <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>/ 5.0</span>
+            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: halRisk < 30 ? "var(--success-text)" : "var(--danger-text)" }}>
               {halSafety}%
             </span>
           </div>
 
-          <div style={{ height: "6px", background: "#e2e8f0", borderRadius: "4px", overflow: "hidden" }}>
+          <div style={{ height: "6px", background: "var(--bg-subtle)", borderRadius: "4px", overflow: "hidden" }}>
             <div style={{ width: `${halSafety}%`, height: "100%", background: halRisk < 30 ? "#10b981" : "#ef4444", borderRadius: "4px" }} />
           </div>
 
-          <p style={{ fontSize: "12px", color: "#475569", lineHeight: "1.5", marginTop: "4px" }}>
+          <p style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: "1.5", marginTop: "4px" }}>
             {agents.hallucination?.reasoning || "Zero contradicted or fabricated claims detected. All extracted claims have matching semantic support."}
           </p>
         </div>
@@ -293,27 +293,27 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <strong style={{ fontSize: "14px", color: "#0f172a" }}>Completeness</strong>
-              <div style={{ fontSize: "11px", color: "#64748b" }}>Weight: 25%</div>
+              <strong style={{ fontSize: "14px", color: "var(--text-primary)" }}>Completeness</strong>
+              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Weight: 25%</div>
             </div>
             <span className="verdict-banner-warn" style={{ fontSize: "11px" }}>Acceptable</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
-            <span style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>
+            <span style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-primary)" }}>
               {(compScore / 20).toFixed(1)}
             </span>
-            <span style={{ fontSize: "12px", color: "#94a3b8" }}>/ 5.0</span>
-            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: "#d97706" }}>
+            <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>/ 5.0</span>
+            <span style={{ marginLeft: "auto", fontSize: "12px", fontWeight: "700", color: "var(--warning-text)" }}>
               {compScore}%
             </span>
           </div>
 
-          <div style={{ height: "6px", background: "#e2e8f0", borderRadius: "4px", overflow: "hidden" }}>
+          <div style={{ height: "6px", background: "var(--bg-subtle)", borderRadius: "4px", overflow: "hidden" }}>
             <div style={{ width: `${compScore}%`, height: "100%", background: "#f59e0b", borderRadius: "4px" }} />
           </div>
 
-          <p style={{ fontSize: "12px", color: "#475569", lineHeight: "1.5", marginTop: "4px" }}>
+          <p style={{ fontSize: "12px", color: "var(--text-secondary)", lineHeight: "1.5", marginTop: "4px" }}>
             {agents.completeness?.reasoning || "Thorough architectural breakdown; misses only minor advanced enterprise compliance nuances."}
           </p>
         </div>
@@ -321,7 +321,7 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
 
       {/* Tabs: Claims / Evidence / Original Input */}
       <div className="card">
-        <div style={{ display: "flex", gap: "10px", borderBottom: "1px solid #e2e8f0", paddingBottom: "12px", marginBottom: "16px" }}>
+        <div style={{ display: "flex", gap: "10px", borderBottom: "1px solid var(--border-color)", paddingBottom: "12px", marginBottom: "16px", flexWrap: "wrap" }}>
           <button 
             className={`nav-link-btn ${activeTab === "claims" ? "active" : ""}`}
             style={{ width: "auto", padding: "6px 14px" }}
@@ -377,12 +377,12 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
         {activeTab === "evidence" && (
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {evidencePassages.map((text, i) => (
-              <div key={i} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", padding: "14px", borderRadius: "8px" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px", fontSize: "11px", color: "#64748b" }}>
+              <div key={i} style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-color)", padding: "14px", borderRadius: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px", fontSize: "11px", color: "var(--text-muted)" }}>
                   <span>EVIDENCE CHUNK #{i + 1} • {corpusName}</span>
                   <span className="badge-pill-ready" style={{ fontSize: "10px" }}>ChromaDB Cosine Match</span>
                 </div>
-                <p style={{ fontSize: "13px", color: "#1e293b", lineHeight: "1.6" }}>{text}</p>
+                <p style={{ fontSize: "13px", color: "var(--text-primary)", lineHeight: "1.6" }}>{text}</p>
               </div>
             ))}
           </div>
@@ -390,18 +390,18 @@ export default function EvaluationResults({ evaluationId, currentResult, onRunNe
 
         {activeTab === "input" && (
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-            <div style={{ background: "#f8fafc", padding: "14px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-              <div style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "#64748b", marginBottom: "6px" }}>
+            <div style={{ background: "var(--bg-elevated)", padding: "14px", borderRadius: "8px", border: "1px solid var(--border-color)" }}>
+              <div style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: "6px" }}>
                 ORIGINAL QUESTION / PROMPT
               </div>
-              <p style={{ fontSize: "13px", color: "#0f172a", whiteSpace: "pre-wrap" }}>{data.question}</p>
+              <p style={{ fontSize: "13px", color: "var(--text-primary)", whiteSpace: "pre-wrap" }}>{data.question}</p>
             </div>
 
-            <div style={{ background: "#f8fafc", padding: "14px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-              <div style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "#64748b", marginBottom: "6px" }}>
+            <div style={{ background: "var(--bg-elevated)", padding: "14px", borderRadius: "8px", border: "1px solid var(--border-color)" }}>
+              <div style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: "6px" }}>
                 AI-GENERATED RESPONSE
               </div>
-              <p style={{ fontSize: "13px", color: "#0f172a", whiteSpace: "pre-wrap" }}>{data.response}</p>
+              <p style={{ fontSize: "13px", color: "var(--text-primary)", whiteSpace: "pre-wrap" }}>{data.response}</p>
             </div>
           </div>
         )}

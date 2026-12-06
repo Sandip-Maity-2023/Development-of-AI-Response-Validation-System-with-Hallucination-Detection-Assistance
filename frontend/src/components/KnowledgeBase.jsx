@@ -160,7 +160,7 @@ export default function KnowledgeBase() {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Search size={18} color="#2563eb" />
-            <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#0f172a" }}>
+            <h2 style={{ fontSize: "16px", fontWeight: "700", color: "var(--text-primary)" }}>
               Semantic Evidence Retrieval Test Playground
             </h2>
           </div>
@@ -186,27 +186,27 @@ export default function KnowledgeBase() {
         </form>
 
         {/* Disclaimer */}
-        <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", padding: "12px 16px", borderRadius: "8px", fontSize: "12px", color: "#64748b", marginBottom: "14px" }}>
+        <div style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-color)", padding: "12px 16px", borderRadius: "8px", fontSize: "12px", color: "var(--text-muted)", marginBottom: "14px" }}>
           <strong>Semantic Retrieval Disclaimer:</strong> Semantic similarity is a retrieval ranking signal and does not mathematically prove that a claim is true. The Accuracy Judge cross-examines the retrieved text against the claim logic.
         </div>
 
         {/* Playground Results List */}
         {playgroundResults.length > 0 && (
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "16px" }}>
-            <strong style={{ fontSize: "13px", color: "#0f172a" }}>
+            <strong style={{ fontSize: "13px", color: "var(--text-primary)" }}>
               Retrieved {playgroundResults.length} Relevant Passages:
             </strong>
             {playgroundResults.map((item, idx) => (
-              <div key={idx} style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "14px" }}>
+              <div key={idx} style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-color)", borderRadius: "8px", padding: "14px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px", fontSize: "11.5px" }}>
-                  <span style={{ fontWeight: "700", color: "#2563eb" }}>
+                  <span style={{ fontWeight: "700", color: "var(--primary)" }}>
                     PASSAGE #{idx + 1} • {item.filename} (Chunk {item.chunk_index})
                   </span>
                   <span className="badge-pill-ready" style={{ fontSize: "11px" }}>
                     Cosine Match: {item.score_pct}%
                   </span>
                 </div>
-                <p style={{ fontSize: "13px", color: "#1e293b", lineHeight: "1.5" }}>{item.text}</p>
+                <p style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>{item.text}</p>
               </div>
             ))}
           </div>
@@ -217,8 +217,8 @@ export default function KnowledgeBase() {
       <div className="card">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
           <div>
-            <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#0f172a" }}>Indexed Document Corpus</h2>
-            <p style={{ fontSize: "12px", color: "#64748b" }}>
+            <h2 style={{ fontSize: "16px", fontWeight: "700", color: "var(--text-primary)" }}>Indexed Document Corpus</h2>
+            <p style={{ fontSize: "12px", color: "var(--text-muted)" }}>
               Authoritative reference files stored in the evaluation knowledge base
             </p>
           </div>
@@ -262,12 +262,12 @@ export default function KnowledgeBase() {
                   <tr key={d.document_id}>
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <FileText size={16} color="#2563eb" />
-                        <strong style={{ color: "#0f172a" }}>{d.name}</strong>
+                        <FileText size={16} color="var(--primary)" />
+                        <strong style={{ color: "var(--text-primary)" }}>{d.name}</strong>
                       </div>
                     </td>
                     <td>
-                      <span style={{ fontSize: "11px", background: "#f1f5f9", padding: "2px 6px", borderRadius: "4px", fontWeight: "600" }}>
+                      <span style={{ fontSize: "11px", background: "var(--bg-subtle)", padding: "2px 6px", borderRadius: "4px", fontWeight: "600" }}>
                         {d.type || "PDF"}
                       </span>
                     </td>
