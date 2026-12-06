@@ -1,6 +1,9 @@
 import os
 from typing import Any, Dict, List, Optional
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None
 from src.agents.base import JudgeAgent
 from src.config import MODEL_PATH
 
@@ -43,6 +46,8 @@ class HallucinationAgent(JudgeAgent):
         return self._model, self._tokenizer
 
     def predict_with_model(self, premise: str, hypothesis: str) -> Optional[Dict[str, Any]]:
+        if torch is None:
+            return None
         model, tokenizer = self._load_model()
         if model is None or tokenizer is None:
             return None

@@ -21,7 +21,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: http://localhost:8000/api
+        VITE_API_URL: /api
     container_name: response-validator-frontend
     ports:
       - "3000:80"

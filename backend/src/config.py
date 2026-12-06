@@ -19,17 +19,20 @@ LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 
+IS_VERCEL = os.getenv("VERCEL") == "1"
+RUNTIME_WRITABLE_ROOT = Path("/tmp/response_validator") if IS_VERCEL else ROOT
+
 # Database configuration: supports sqlite, mysql, mongodb
 # e.g.:
-# SQLite:  sqlite:///E:/.../backend/evaluator.db (default)
+# SQLite:  sqlite:///E:/.../backend/evaluator.db (default, or /tmp/... on Vercel)
 # MySQL:   mysql+pymysql://user:pass@localhost:3306/evaluator_db
 # MongoDB: mongodb://localhost:27017/evaluator_db
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'evaluator.db'}")
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{RUNTIME_WRITABLE_ROOT / 'evaluator.db'}")
 MONGODB_URI = os.getenv("MONGODB_URI", "")
 MONGODB_DB = os.getenv("MONGODB_DB", "evaluator_db")
 
-CHROMA_DIR = os.getenv("CHROMA_DIR", str(ROOT / "data" / "chroma"))
-UPLOAD_DIR = ROOT / "data" / "uploads"
+CHROMA_DIR = os.getenv("CHROMA_DIR", str(RUNTIME_WRITABLE_ROOT / "data" / "chroma"))
+UPLOAD_DIR = RUNTIME_WRITABLE_ROOT / "data" / "uploads"
 BENCHMARKS_DIR = ROOT / "data" / "benchmarks"
 
 # Local fine-tuned hallucination model directory
@@ -41,5 +44,6 @@ MODEL_PATH = os.getenv("HALLUCINATION_MODEL_PATH", str(default_model_dir) if def
 MAX_TEXT_CHARS = int(os.getenv("MAX_TEXT_CHARS", "18000"))
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-BENCHMARKS_DIR.mkdir(parents=True, exist_ok=True)
+if not IS_VERCEL:
+    BENCHMARKS_DIR.mkdir(parents=True, exist_ok=True)
 Path(CHROMA_DIR).mkdir(parents=True, exist_ok=True)
