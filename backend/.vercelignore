@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+data/chroma/
+data/uploads/
+hallucination_model/
+tests/
+evaluator.db
+*.ipynb

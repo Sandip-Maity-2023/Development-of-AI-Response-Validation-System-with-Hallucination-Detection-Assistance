@@ -1,18 +1,108 @@
 from datetime import datetime, timezone
+import math
 from typing import Any, Dict, List, Optional
-import chromadb
 from src.config import CHROMA_DIR
 from src.rag.chunker import chunk_text
 from src.rag.embedder import Embedder
 
+try:
+    import chromadb
+except ImportError:
+    chromadb = None
+
+
+def _cosine_distance(a: List[float], b: List[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    if na == 0.0 or nb == 0.0:
+        return 1.0
+    sim = max(-1.0, min(1.0, dot / (na * nb)))
+    return 1.0 - sim
+
+
+class _InMemoryCollection:
+    """Lightweight pure-Python vector collection fallback when ChromaDB is unavailable."""
+
+    def __init__(self):
+        self._items: Dict[str, Dict[str, Any]] = {}
+
+    def count(self) -> int:
+        return len(self._items)
+
+    def upsert(
+        self,
+        ids: List[str],
+        documents: List[str],
+        embeddings: List[List[float]],
+        metadatas: List[Dict[str, Any]],
+    ):
+        for item_id, doc, emb, meta in zip(ids, documents, embeddings, metadatas):
+            self._items[item_id] = {
+                "document": doc,
+                "embedding": emb,
+                "metadata": meta,
+            }
+
+    def query(
+        self,
+        query_embeddings: List[List[float]],
+        n_results: int = 4,
+        where: Optional[Dict[str, Any]] = None,
+        include: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        q_emb = query_embeddings[0]
+        candidates = []
+        for item in self._items.values():
+            if where:
+                if any(item["metadata"].get(k) != v for k, v in where.items()):
+                    continue
+            dist = _cosine_distance(q_emb, item["embedding"])
+            candidates.append((dist, item))
+
+        candidates.sort(key=lambda pair: pair[0])
+        top = candidates[:n_results]
+        return {
+            "documents": [[pair[1]["document"] for pair in top]],
+            "metadatas": [[pair[1]["metadata"] for pair in top]],
+            "distances": [[pair[0] for pair in top]],
+        }
+
+    def get(self, include: Optional[List[str]] = None) -> Dict[str, Any]:
+        return {
+            "documents": [item["document"] for item in self._items.values()],
+            "metadatas": [item["metadata"] for item in self._items.values()],
+        }
+
+    def delete(self, where: Optional[Dict[str, Any]] = None):
+        if not where:
+            self._items.clear()
+            return
+        to_remove = [
+            item_id
+            for item_id, item in self._items.items()
+            if all(item["metadata"].get(k) == v for k, v in where.items())
+        ]
+        for item_id in to_remove:
+            del self._items[item_id]
+
 
 class ReferenceStore:
     def __init__(self):
-        self.client = chromadb.PersistentClient(path=CHROMA_DIR)
-        self.collection = self.client.get_or_create_collection(
-            name="reference_documents",
-            metadata={"hnsw:space": "cosine"}
-        )
+        self.client = None
+        if chromadb is not None:
+            try:
+                self.client = chromadb.PersistentClient(path=CHROMA_DIR)
+                self.collection = self.client.get_or_create_collection(
+                    name="reference_documents",
+                    metadata={"hnsw:space": "cosine"}
+                )
+            except Exception as e:
+                print(f"[ReferenceStore] ChromaDB init notice: {e}. Using in-memory vector store.")
+                self.collection = _InMemoryCollection()
+        else:
+            self.collection = _InMemoryCollection()
+
         self.embedder = Embedder()
         self.seed_default_corpora()
 
