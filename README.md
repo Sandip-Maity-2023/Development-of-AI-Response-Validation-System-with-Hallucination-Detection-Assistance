@@ -1,6 +1,7 @@
 # Response validator — AI Response Validation System with Hallucination Detection Assistance
-<img src="[https://google.com](https://drive.google.com/file/d/1Nf-qqDHYs0h1moBiGZG0dJILc9WXPozk/view?usp=drive_link)" alt="Alt Text" width="500">
-
+<p align="center">
+  <img src="https://drive.google.com/uc?export=view&id=1Nf-qqDHYs0h1moBiGZG0dJILc9WXPozk" alt="Response Validator" width="500">
+</p>
 
 
 > **Infosys Springboard 7.0 Project**  
