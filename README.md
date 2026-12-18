@@ -1,4 +1,8 @@
 # Response validator — AI Response Validation System with Hallucination Detection Assistance
+<p align="center">
+  <img src="https://drive.google.com/uc?export=view&id=1Nf-qqDHYs0h1moBiGZG0dJILc9WXPozk" alt="Response Validator" width="500">
+</p>
+
 
 > **Infosys Springboard 7.0 Project**  
 > An enterprise-grade, multi-agent AI evaluation and hallucination auditing platform powered by **FastAPI**, **React (Vite)**, **RAG (ChromaDB + Sentence-Transformers)**, **Fine-Tuned DistilBERT**, **LangChain**, and **Google Gemini**.
